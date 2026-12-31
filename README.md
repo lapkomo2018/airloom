@@ -118,8 +118,8 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The release workflow tests, builds, and attaches the executable and its checksum to a draft release. Review and publish the draft on GitHub.
+The release workflow tests, builds, and attaches the executable, its checksum and third-party licenses to a draft release. Review and publish the draft on GitHub.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Each release includes the license texts of bundled dependencies in `THIRD-PARTY-LICENSES.txt`.

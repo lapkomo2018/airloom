@@ -28,5 +28,6 @@ jobs:
         run: |
           mkdir dist
           cp target/release/airloom.exe "dist/airloom-$GITHUB_REF_NAME-windows-x64.exe"
+          node scripts/licenses.mjs > dist/THIRD-PARTY-LICENSES.txt
           (cd dist && sha256sum *.exe > SHA256SUMS.txt)
           gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --generate-notes --title "Airloom ${GITHUB_REF_NAME#v}"
