@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  draft:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches Cargo.toml
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable test --locked --release
+      - run: node tests/quality.cjs
+      - run: cargo +stable build --locked --release
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          cp target/release/airloom.exe "dist/airloom-$GITHUB_REF_NAME-windows-x64.exe"
+          (cd dist && sha256sum *.exe > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --generate-notes --title "Airloom ${GITHUB_REF_NAME#v}"
