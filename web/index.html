@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airloom · Listener</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g
+              transform="translate(4 0) skewX(-12)"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="5"
+            >
+              <path d="M6 15v10 M13 9v22 M20 4v32 M34 16v8" />
+              <path d="M27 12v16" stroke="#a49bff" />
+            </g>
+          </svg>
+          Airloom
+          <span>Listener</span>
+        </div>
+        <svg id="wave" viewBox="0 0 480 110" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <h1 id="title">Listen to desktop audio</h1>
+      </header>
+      <section>
+        <form id="form">
+          <div id="pair">
+            <label for="code">Pairing code</label>
+            <p id="hint">Enter the 8 digits shown on the sender.</p>
+            <input
+              id="code"
+              aria-describedby="hint"
+              inputmode="numeric"
+              maxlength="9"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="•••• ••••"
+            />
+          </div>
+          <div id="levels" hidden>
+            <label for="volume">Tab volume</label><output id="value" for="volume">75%</output>
+            <input id="volume" type="range" min="0" max="100" value="75" />
+          </div>
+          <fieldset>
+            <legend>Playback buffer</legend>
+            <div class="modes">
+              <button type="button" id="fast" aria-pressed="true">
+                Low latency <small>20 ms</small>
+              </button>
+              <button type="button" id="safe" aria-pressed="false">
+                Stable <small>85 ms</small>
+              </button>
+            </div>
+          </fieldset>
+          <button id="go">Start listening</button>
+        </form>
+        <p id="status" role="status" aria-live="polite">Keep this tab open while listening.</p>
+      </section>
+    </main>
+    <footer>Unencrypted audio · Trusted networks only</footer>
+    <script>
+      /* dsp */
+    </script>
+    <script>
+      /* player */
+    </script>
+  </body>
+</html>
